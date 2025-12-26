@@ -69,5 +69,7 @@ Thumbs.db
 
 # Misc
 *.tgz
+
+/src/generated/prisma
 .env.*
 !.env.sample
