@@ -16,6 +16,7 @@ const envSchema = z.object({
   APP_URL: z.string().url(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
   CORS_ORIGINS: z.string().default(''),
+  DB_WAY: z.enum(['prisma', 'firebase']).default('prisma'),
 
   // FIREBASE ADMIN SDK CONFIGURATION
   FIREBASE_PROJECT_ID: z.string().min(1),

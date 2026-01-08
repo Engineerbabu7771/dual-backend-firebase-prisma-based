@@ -1,25 +1,34 @@
 import { SignupInput } from '../types/auth.types.js';
 
+import { FirebaseAuthRepository } from './implementation/firebase-auth.repository.js';
+import { PrismaAuthRepository } from './implementation/prisma-auth.repository.js';
+
 import {
   EmailVerificationToken,
   PasswordResetToken,
   User,
 } from '@/prisma/generated/prisma/client.js';
-import { prisma } from '@/src/shared/database/prisma.js';
+import { env } from '@/src/config/env.config.js';
+
+
+export const authRepository =
+  env.DB_WAY === 'firebase'
+    ? new FirebaseAuthRepository()
+    : new PrismaAuthRepository();
 
 export const createUserRepository = async (data: SignupInput): Promise<User> => {
-  return await prisma.user.create({ data });
+  return await authRepository.createUser(data);
 };
 
 export const findUserByEmailRepository = async (email: string): Promise<User | null> => {
-  return await prisma.user.findUnique({ where: { email } });
+  return await authRepository.findUserByEmail(email);
 };
 
 export const updateUserPasswordRepository = async (
   userId: string,
   password: string,
 ): Promise<User> => {
-  return await prisma.user.update({ where: { id: userId }, data: { password } });
+  return await authRepository.updateUserPassword(userId, password);
 };
 
 export const createPasswordResetCodeRepository = async (
@@ -27,42 +36,33 @@ export const createPasswordResetCodeRepository = async (
   code: string,
   expiresAt: Date,
 ): Promise<PasswordResetToken> => {
-  return await prisma.passwordResetToken.create({
-    data: { userId, code, expiresAt },
-  });
+  return await authRepository.createPasswordResetCode(userId, code, expiresAt);
 };
 
 export const findPasswordResetCodeRepository = async (
   code: string,
   email: string,
 ): Promise<PasswordResetToken | null> => {
-  return await prisma.passwordResetToken.findFirst({ where: { code, user: { email: email } } });
+  return await authRepository.findPasswordResetCode(code, email);
 };
 
 export const deletePasswordResetCodeRepository = async (id: string): Promise<void> => {
-  await prisma.passwordResetToken.delete({ where: { id } });
+  await authRepository.deletePasswordResetCode(id);
 };
 
 export const findEmailVerificationTokenRepository = async (
   email: string,
   code: string,
 ): Promise<EmailVerificationToken | null> => {
-  return await prisma.emailVerificationToken.findFirst({
-    where: { user: { email }, code: code },
-  });
+  return await authRepository.findEmailVerificationToken(email, code);
 };
 
 export const markUserVerifiedToken = async (userId: string): Promise<void> => {
-  await prisma.user.update({
-    where: { id: userId },
-    data: { isVerified: true },
-  });
+  await authRepository.markUserVerified(userId);
 };
 
 export const deleteVerificationTokenRepository = async (id: string): Promise<void> => {
-  await prisma.emailVerificationToken.delete({
-    where: { id },
-  });
+  await authRepository.deleteVerificationToken(id);
 };
 
 export const createEmailVerificationTokenRepository = async (
@@ -70,11 +70,7 @@ export const createEmailVerificationTokenRepository = async (
   code: string,
   expiresAt: Date,
 ): Promise<EmailVerificationToken> => {
-  return await prisma.emailVerificationToken.create({
-    data: {
-      userId,
-      code,
-      expiresAt,
-    },
-  });
+  return await authRepository.createEmailVerificationToken(userId, code, expiresAt);
 };
+
+export { PrismaAuthRepository, FirebaseAuthRepository };
