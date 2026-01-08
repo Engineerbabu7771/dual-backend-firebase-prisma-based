@@ -31,10 +31,7 @@ export class PrismaAuthRepository implements AuthRepository {
     });
   }
 
-  async findPasswordResetCode(
-    code: string,
-    email: string,
-  ): Promise<PasswordResetToken | null> {
+  async findPasswordResetCode(code: string, email: string): Promise<PasswordResetToken | null> {
     return await prisma.passwordResetToken.findFirst({ where: { code, user: { email: email } } });
   }
 

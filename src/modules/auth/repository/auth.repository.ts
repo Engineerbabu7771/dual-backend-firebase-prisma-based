@@ -10,11 +10,8 @@ import {
 } from '@/prisma/generated/prisma/client.js';
 import { env } from '@/src/config/env.config.js';
 
-
 export const authRepository =
-  env.DB_WAY === 'firebase'
-    ? new FirebaseAuthRepository()
-    : new PrismaAuthRepository();
+  env.DB_WAY === 'firebase' ? new FirebaseAuthRepository() : new PrismaAuthRepository();
 
 export const createUserRepository = async (data: SignupInput): Promise<User> => {
   return await authRepository.createUser(data);

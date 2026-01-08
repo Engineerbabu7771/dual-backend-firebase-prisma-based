@@ -28,10 +28,7 @@ export class FirebaseAuthRepository implements AuthRepository {
     throw new Error('Firebase implementation not yet implemented');
   }
 
-  findPasswordResetCode(
-    _code: string,
-    _email: string,
-  ): Promise<PasswordResetToken | null> {
+  findPasswordResetCode(_code: string, _email: string): Promise<PasswordResetToken | null> {
     throw new Error('Firebase implementation not yet implemented');
   }
 
