@@ -14,10 +14,7 @@ export interface AuthRepository {
     code: string,
     expiresAt: Date,
   ): Promise<RepositoryPasswordResetToken>;
-  findPasswordResetCode(
-    code: string,
-    email: string,
-  ): Promise<RepositoryPasswordResetToken | null>;
+  findPasswordResetCode(code: string, email: string): Promise<RepositoryPasswordResetToken | null>;
   deletePasswordResetCode(id: string): Promise<void>;
   findEmailVerificationToken(
     email: string,

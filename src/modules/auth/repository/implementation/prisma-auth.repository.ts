@@ -9,8 +9,6 @@ import {
   repositoryPasswordResetTokenToPrisma,
 } from '../utils/type-mapper.js';
 
-
-
 import { prisma } from '@/src/shared/database/prisma.js';
 
 export class PrismaAuthRepository implements AuthRepository {
@@ -30,15 +28,20 @@ export class PrismaAuthRepository implements AuthRepository {
     return prismaUserToRepositoryUser(createdUser);
   }
 
-  async findUserByEmail(email: string): Promise<ReturnType<typeof prismaUserToRepositoryUser> | null> {
+  async findUserByEmail(
+    email: string,
+  ): Promise<ReturnType<typeof prismaUserToRepositoryUser> | null> {
     const user = await prisma.user.findUnique({ where: { email } });
     return user ? prismaUserToRepositoryUser(user) : null;
   }
 
-  async updateUserPassword(userId: string, password: string): Promise<ReturnType<typeof prismaUserToRepositoryUser>> {
-    const updatedUser = await prisma.user.update({ 
-      where: { id: userId }, 
-      data: { password } 
+  async updateUserPassword(
+    userId: string,
+    password: string,
+  ): Promise<ReturnType<typeof prismaUserToRepositoryUser>> {
+    const updatedUser = await prisma.user.update({
+      where: { id: userId },
+      data: { password },
     });
     return prismaUserToRepositoryUser(updatedUser);
   }
@@ -63,8 +66,8 @@ export class PrismaAuthRepository implements AuthRepository {
     code: string,
     email: string,
   ): Promise<ReturnType<typeof prismaPasswordResetTokenToRepository> | null> {
-    const token = await prisma.passwordResetToken.findFirst({ 
-      where: { code, user: { email: email } } 
+    const token = await prisma.passwordResetToken.findFirst({
+      where: { code, user: { email: email } },
     });
     return token ? prismaPasswordResetTokenToRepository(token) : null;
   }

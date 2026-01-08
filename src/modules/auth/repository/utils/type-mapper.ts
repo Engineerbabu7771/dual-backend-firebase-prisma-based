@@ -29,7 +29,9 @@ export function prismaUserToRepositoryUser(prismaUser: User): RepositoryUser {
 /**
  * Convert Repository User to Prisma User (for creation/updates)
  */
-export function repositoryUserToPrismaUser(repositoryUser: RepositoryUser): Omit<User, 'id' | 'createdAt' | 'updatedAt'> {
+export function repositoryUserToPrismaUser(
+  repositoryUser: RepositoryUser,
+): Omit<User, 'id' | 'createdAt' | 'updatedAt'> {
   return {
     email: repositoryUser.email,
     password: repositoryUser.password ?? '',
